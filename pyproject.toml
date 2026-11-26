@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "full-body-tracker"
+version = "0.3.0"
+description = "Local webcam body, face, iris, and finger tracking with a 3D skeleton and region inspector"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "imageio-ffmpeg==0.6.0",
+    "mediapipe==0.10.32",
+    "numpy>=2,<3",
+    "opencv-contrib-python==4.13.0.92",
+    "Pillow==12.2.0",
+]
+
+[project.scripts]
+full-body-tracker = "full_body_tracker.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
